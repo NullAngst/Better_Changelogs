@@ -10,4 +10,4 @@ Format: [Better Changelogs](https://github.com/NullAngst/Better_Changelogs)
 * Added a maintenance guide.
 * Added the CC BY 4.0 license.
 
-Why: Existing formats either dropped the simple dated list or had no clear rules for updates that are not releases.
+Why: Keep a Changelog has no dated entries for updates between releases, and I wanted a plain dated list with clear rules.
