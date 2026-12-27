@@ -2,6 +2,13 @@
 
 Format: [Better Changelogs](https://github.com/NullAngst/Better_Changelogs)
 
+## 2026.12.27 - New version format for test releases
+
+* Changed test releases from `rc1.1.0` to `v1.1.0-rc1`, and the next build of the same version from `rc1.1.0-2` to `v1.1.0-rc2`. Test releases you already put out can keep their old names.
+* Changed the assistant instructions to match. If you already pasted them somewhere, copy them again.
+
+Why: Git sorted every test release below every full one, and update checkers could not tell that `v1.1.0` was newer than `rc1.1.0`. Most projects already put the `rc` at the end.
+
 ## 2026.12.27 - Rules for test releases, links to releases
 
 * Added rules for test releases like `rc1.1.0`. The full release gets its own entry on top, and includes everything below it down to the previous full release.
