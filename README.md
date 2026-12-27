@@ -114,7 +114,7 @@ Why: It works well enough for other people to use.
 Here is how to read that:
 
 * `2027.11.05` has no version and nothing above it does either, so it's in the repo but not in a release yet.
-* `2027.08.01` had no build of its own. It shipped in `v1.1.0`, the next version above it.
+* `2027.08.01` had no build of its own. It shipped in `v1.1.0`, the next full release above it.
 
 ### Rules
 
@@ -122,12 +122,12 @@ Here is how to read that:
 
 1. The file is named `CHANGELOG.md` and sits in the top folder of the project.
 2. The newest entry goes first.
-3. Every update gets its own entry, whether it is a release or not. Two updates on the same day are two entries.
+3. Every update gets its own entry, whether it is a release or not. Two updates on the same day are two entries. The one exception is tweaks to a test release, covered below.
 
 #### Header
 
-4. A release is `## date - version - description`. An update that isn't a release is `## date - description`.
-5. The parts are split by a hyphen with a space on each side. Don't use that inside the description, since three parts is how you know there's a version.
+4. A release is `## date - version - description`. An update that isn't a release is `## date - description`. A release can also end with a link to its page on GitHub, covered under Links.
+5. The parts are split by a hyphen with a space on each side. Don't use that inside the description, since it would look like another part.
 6. The date is `YYYY.MM.DD`, the day the update went into the repo.
 7. The version matches the git tag exactly. If the tag is `v1.1.0`, write `v1.1.0`. Use whichever numbering scheme you like.
 8. The description is a few plain words. Separate topics with commas.
@@ -135,26 +135,59 @@ Here is how to read that:
 #### Versions
 
 9. Not every update is a release. Only add a version when you're putting out a build or a tagged release.
-10. An update without a version ships in the next version above it. If there's no version above it, it isn't released yet.
-11. If you release without any new changes, add the version to the newest entry and leave its date alone.
+10. A full release includes every entry below it, down to the previous full release. That covers updates without a version and test releases. If there's no full release above an entry, it isn't released yet.
+11. If you release without any new changes and the newest entry has no version, add the version to that entry and leave its date alone.
+
+#### Test releases
+
+12. A test release uses `rc` in place of `v`, so the test release for `v1.1.0` is `rc1.1.0`.
+13. As long as a change belongs to that test release, add it as a bullet under that heading. Every change goes in, including a fix for something the test release itself broke. Don't start a new entry for each tweak.
+14. If you add a bullet after the test release went out, end it with the date, so testers can see what's new. The date in the heading stays the same.
+15. When it's ready, add a new entry on top for the full release, with the release date. Only list what isn't already in an entry below it. If nothing changed since the test release, write `* No changes since rc1.1.0.`
+16. Never turn the test release's heading into the full release. It stays as a record of what was tested and when.
+17. If you put out another test build under a new tag, like `rc1.1.0-2`, it gets a new entry on top too, with only what's new in it.
+18. If you give up on a test release, leave its entry where it is. If you take any of its changes back out, say so in the next entry.
+
+Here's a test release that became a full release:
+
+```markdown
+## 2027.10.02 - v1.1.0 - UX overhaul, security patches
+
+* Fixed the missing font.
+* Fixed the missing buttons.
+
+Why: These were the last problems found in testing.
+
+## 2027.09.20 - rc1.1.0 - UX overhaul, security patches
+
+* Fixed the blank settings page.
+* Fixed the blank menu option.
+* Fixed the wrong artwork showing up. - 2027.09.24
+
+Why: Half the settings could not be reached.
+
+## 2027.06.01 - v1.0.0 - First release
+```
+
+Everything above `v1.0.0` is in `v1.1.0`. That's all five fixes, and none of them had to be written twice.
 
 #### Changes
 
-12. Write one flat list, one change per bullet, using `*`.
-13. Start each bullet with a plain verb: Added, Changed, Fixed, Removed.
-14. Four labels replace the plain start when they apply. They go at the top of the list, in this order:
+19. Write one flat list, one change per bullet, using `*`.
+20. Start each bullet with a plain verb: Added, Changed, Fixed, Removed.
+21. Four labels replace the plain start when they apply. They go at the top of the list, in this order:
     * `PULLED:` the release was taken down. Say why, and what to use instead.
     * `BREAKING:` something that used to work won't. Say what broke and what to do about it. Removing something people used counts.
     * `SECURITY:` a security hole was fixed.
     * `DEPRECATED:` something still works but will be removed. Say what replaces it.
-15. Write for the person using the software. Don't paste in commit logs.
-16. Internal work goes in only if it's big or someone would notice it.
-17. End the entry with `Why:` and the reason for the update. One sentence is enough.
+22. Write for the person using the software. Don't paste in commit logs.
+23. Internal work goes in only if it's big or someone would notice it.
+24. End the entry with `Why:` and the reason for the update. One sentence is enough.
 
 #### Old entries
 
-18. Fix mistakes in old entries, but never delete an entry.
-19. If you pull a release, keep its entry. Add `[PULLED]` to the end of the header and a `PULLED:` bullet at the top of the list:
+25. Fix mistakes in old entries, but never delete an entry.
+26. If you pull a release, keep its entry. Add `[PULLED]` after the description and a `PULLED:` bullet at the top of the list:
 
     ```markdown
     ## 2027.10.01 - v1.1.0 - UX overhaul, security patches [PULLED]
@@ -164,14 +197,21 @@ Here is how to read that:
 
 #### Links
 
-20. Write links as full URLs inside the entry. Relative links and link lists at the bottom of the file break when you paste an entry somewhere else.
+27. Write links as full URLs inside the entry. Relative links and link lists at the bottom of the file break when you paste an entry somewhere else.
+28. If a release is on GitHub, you can end its header with a link to it. This is optional, and it works for test releases too. If the release gets deleted from GitHub, remove the link and keep the entry:
+
+    ```markdown
+    ## 2027.10.02 - v1.1.0 - UX overhaul, security patches - Release [here](https://github.com/USER/PROJECT/releases/tag/v1.1.0)
+    ```
+
+    Put in your own `USER` and `PROJECT`. The last part of the address is the tag, so it has to match the version in the header.
 
 ### GitHub releases
 
 1. Set the tag to the version: `v1.1.0`
-2. Set the title to the header without the date: `v1.1.0 - UX overhaul, security patches`
+2. Set the title to the header without the date or the link: `v1.1.0 - UX overhaul, security patches`
 3. Paste in everything under that header as the notes.
-4. If there are entries without a version below it, paste those in too, headers included. Stop at the previous version, since everything from there down has already shipped.
+4. Paste in every entry below it too, headers included, down to the previous full release. Stop there, since everything from that point down has already shipped.
 
 For `v1.1.0` in the layout above, the notes are:
 
@@ -189,6 +229,12 @@ Why: The old settings window hid half the options, and the login bug could not w
 
 Why: Startup took ten seconds with a lot of plugins.
 ```
+
+For a test release like `rc1.1.0`, do the same thing with these differences:
+
+1. Mark it as a pre-release, so GitHub doesn't show it as the latest version.
+2. If you replace the files with a newer build, paste the updated entry into the notes too. The dates on the bullets show testers what's new.
+3. When it's ready, publish `v1.1.0` as a new release with its own tag, and leave the test release as it is.
 
 ## maintenance.md
 
@@ -262,13 +308,26 @@ An assistant can't know whether you're about to put out a build, so it has to as
 Every project has a README.md, a CHANGELOG.md and a maintenance.md. Follow the
 rules for all three here: https://github.com/NullAngst/Better_Changelogs
 
-Every update you make adds an entry to CHANGELOG.md. Before you write the
-entry, ask me if this update is a build.
+Every update you make goes in CHANGELOG.md. Before you write anything there, ask
+me if this update is a full release, a test release, or not a build.
 
-* If it is, give the entry the next version number, following the numbering
-  already used in the file. If it isn't clear what the next number is, ask me.
-* If it isn't, leave the version out.
+* Full release: add a new entry on top with the next version number, following
+  the numbering already used in the file. Only list what isn't already in an
+  entry below it. Never turn a test release's heading into the full release.
+  The full release after rc1.1.0 is v1.1.0.
+* Test release: same as above, with rc in place of v. If I'm still on the same
+  test release, add bullets to its entry instead of starting a new one.
+* Not a build: add an entry without a version. If there's an open test release,
+  ask me if this update is part of it. If it is, add to that entry instead.
 
+Log every change to a test release as a bullet under its heading. End bullets
+added after it went out with the date, like this: "* Fixed the menu. - 2027.09.24"
+
+If the project is on GitHub, end the heading of every full and test release with
+a link to it: " - Release [here](https://github.com/USER/PROJECT/releases/tag/TAG)"
+If a release was deleted from GitHub, remove its link and keep the entry.
+
+If it isn't clear what the next number is, ask me.
 Never guess, and never add a version I haven't confirmed.
 
 If the update changes how the project is installed or used, update README.md.

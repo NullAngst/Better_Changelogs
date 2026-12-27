@@ -7,7 +7,7 @@ Last checked: not yet
 ## What can go stale
 
 * The links in `README.md`. Sites move and pages get deleted.
-* The "GitHub releases" section in `README.md`. It depends on how GitHub displays Markdown.
+* The "GitHub releases" section in `README.md`. It depends on how GitHub displays Markdown and handles pre-releases.
 * The commands in the nightcopy examples in `README.md`. People will copy them, so they have to be right.
 * The files in `templates`. They have to match the rules in `README.md`.
 
@@ -15,11 +15,12 @@ Last checked: not yet
 
 1. Open `README.md` on GitHub and click every link. Each one should open the page it describes.
 2. Look at the license in the sidebar on GitHub. It should say CC BY 4.0.
-3. Draft a GitHub release, paste in the `v1.1.0` notes example from `README.md`, and click Preview. You should see bullets and one header, with no stray symbols. Delete the draft.
-4. Read the commands in the nightcopy examples. Each one should still work on a current Linux system.
-5. Compare each file in `templates` to its layout in `README.md`. The sections should be in the same order.
-6. Read the open issues. If two people misread the same rule, the rule is unclear and needs a rewrite.
-7. Change the "Last checked" date at the top.
+3. Draft a GitHub release, paste in the `v1.1.0` notes example from `README.md`, and click Preview. You should see bullets and one header, with no stray symbols.
+4. In the same draft, find the option to mark it as a pre-release. It should still be there. Delete the draft.
+5. Read the commands in the nightcopy examples. Each one should still work on a current Linux system.
+6. Compare each file in `templates` to its layout in `README.md`. The sections should be in the same order.
+7. Read the open issues. If two people misread the same rule, the rule is unclear and needs a rewrite.
+8. Change the "Last checked" date at the top.
 
 ## If something is wrong
 
