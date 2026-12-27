@@ -141,41 +141,57 @@ Here is how to read that:
 #### Test releases
 
 12. A test release uses `rc` in place of `v`, so the test release for `v1.1.0` is `rc1.1.0`. Nothing in it counts as released until it becomes `v1.1.0`.
-13. As long as a change belongs to that release, it goes under that heading. Add new bullets and edit the old ones as you go, and don't start a new entry for each tweak. Change the date to the day of the edit.
-14. The entry says what's different from the last full release. If a tweak only fixes something the test release broke, leave it out, since nobody on a full release ever had that bug.
-15. Another test build needs a new tag, so add a number to the end and change the header to match: `rc1.1.0-2`, then `rc1.1.0-3`.
-16. When it's ready, change `rc` to `v`, drop the extra number, and set the date to release day. Don't add a second entry. So this:
+13. As long as a change belongs to that release, it goes under that heading. Don't start a new entry for each tweak. Change the date to the day of the edit.
+14. Every change goes in, including a fix for something the test release itself broke. Say which test build had the problem, so people on a full release know it never affected them.
+15. Once a test build is out, new changes go in their own list under the main one. Start it with `Changed since` and the tag of that build, so testers know what to try again:
 
     ```markdown
     ## 2027.09.24 - rc1.1.0-2 - UX overhaul, security patches
+
+    * SECURITY: Fixed a bug that let anyone on the LAN log in without a password.
+    * Added a search box to the main window.
+
+    Changed since rc1.1.0:
+
+    * Fixed the search box freezing on an empty search. Only rc1.1.0 had this bug.
+
+    Why: The old settings window hid half the options, and the login bug could not wait.
     ```
 
-    becomes this, with the same list under it:
+16. Another test build needs a new tag, so add a number to the end and change the header to match: `rc1.1.0-2`, then `rc1.1.0-3`. Leave the `Changed since` list as it is, since it says what's new in that build.
+17. With the first change after that build, move the old `Changed since` bullets into the main list and start a new list for the new tag. Move them, never delete them.
+18. When it's ready, move the last `Changed since` bullets into the main list and delete the `Changed since` line. Then change `rc` to `v`, drop the extra number, and set the date to release day. Don't add a second entry. The example above becomes:
 
     ```markdown
     ## 2027.10.01 - v1.1.0 - UX overhaul, security patches
+
+    * SECURITY: Fixed a bug that let anyone on the LAN log in without a password.
+    * Added a search box to the main window.
+    * Fixed the search box freezing on an empty search. Only rc1.1.0 had this bug.
+
+    Why: The old settings window hid half the options, and the login bug could not wait.
     ```
 
-17. Work that isn't part of the test release gets its own entry above it, without a version.
-18. If you give up on a test release but keep its changes, take the version off the header. The changes ship in the next version above it.
+19. Work that isn't part of the test release gets its own entry above it, without a version.
+20. If you give up on a test release but keep its changes, move any `Changed since` bullets into the main list and take the version off the header. The changes ship in the next version above it.
 
 #### Changes
 
-19. Write one flat list, one change per bullet, using `*`.
-20. Start each bullet with a plain verb: Added, Changed, Fixed, Removed.
-21. Four labels replace the plain start when they apply. They go at the top of the list, in this order:
+21. Write one flat list, one change per bullet, using `*`. The only time there's a second list is `Changed since` in a test release.
+22. Start each bullet with a plain verb: Added, Changed, Fixed, Removed.
+23. Four labels replace the plain start when they apply. They go at the top of the list, in this order:
     * `PULLED:` the release was taken down. Say why, and what to use instead.
     * `BREAKING:` something that used to work won't. Say what broke and what to do about it. Removing something people used counts.
     * `SECURITY:` a security hole was fixed.
     * `DEPRECATED:` something still works but will be removed. Say what replaces it.
-22. Write for the person using the software. Don't paste in commit logs.
-23. Internal work goes in only if it's big or someone would notice it.
-24. End the entry with `Why:` and the reason for the update. One sentence is enough.
+24. Write for the person using the software. Don't paste in commit logs.
+25. Internal work goes in only if it's big or someone would notice it.
+26. End the entry with `Why:` and the reason for the update. One sentence is enough.
 
 #### Old entries
 
-25. Fix mistakes in old entries, but never delete an entry.
-26. If you pull a release, keep its entry. Add `[PULLED]` to the end of the header and a `PULLED:` bullet at the top of the list:
+27. Fix mistakes in old entries, but never delete an entry.
+28. If you pull a release, keep its entry. Add `[PULLED]` to the end of the header and a `PULLED:` bullet at the top of the list:
 
     ```markdown
     ## 2027.10.01 - v1.1.0 - UX overhaul, security patches [PULLED]
@@ -185,7 +201,7 @@ Here is how to read that:
 
 #### Links
 
-27. Write links as full URLs inside the entry. Relative links and link lists at the bottom of the file break when you paste an entry somewhere else.
+29. Write links as full URLs inside the entry. Relative links and link lists at the bottom of the file break when you paste an entry somewhere else.
 
 ### GitHub releases
 
@@ -214,8 +230,8 @@ Why: Startup took ten seconds with a lot of plugins.
 For a test release like `rc1.1.0`, do the same thing with these differences:
 
 1. Mark it as a pre-release, so GitHub doesn't show it as the latest version.
-2. When you edit the entry in `CHANGELOG.md`, paste the new text into the release notes too.
-3. When it's ready, publish `v1.1.0` as a new release with its own tag. Don't rename the test release, since its files were built from older code.
+2. Give each test build its own release. Paste in the whole entry, including the `Changed since` list. Leave the notes on older test builds alone, since they describe what was in that build.
+3. When it's ready, publish `v1.1.0` as a new release with its own tag. Don't rename a test release, since its tag and files belong to the test build.
 
 ## maintenance.md
 
@@ -296,9 +312,15 @@ me if this update is a full release, a test release, or not a build.
   already used in the file. If that version has a test release entry, turn that
   entry into the full release. Don't add a second one.
 * Test release: same as above, with rc in place of v. If that version already
-  has a test release entry, edit it and update its tag number and date.
+  has a test release entry, edit it and update its tag number and date. Put new
+  changes in its "Changed since" list.
 * Not a build: add an entry without a version. If there's an open test release,
-  ask me if this update is part of it. If it is, edit that entry instead.
+  ask me if this update is part of it. If it is, put the change in the "Changed
+  since" list of that entry instead.
+
+Log every change to a test release, including fixes for bugs only it had. When
+a newer test build needs its own "Changed since" list, or at full release, move
+the old bullets into the main list. Never delete them.
 
 If it isn't clear what the next number is, ask me.
 Never guess, and never add a version I haven't confirmed.
