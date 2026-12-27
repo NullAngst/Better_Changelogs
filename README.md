@@ -141,7 +141,7 @@ Here is how to read that:
 #### Test releases
 
 12. A test release uses `rc` in place of `v`, so the test release for `v1.1.0` is `rc1.1.0`. Nothing in it counts as released until it becomes `v1.1.0`.
-13. While you're testing, edit that entry instead of adding a new one for each tweak. Change the date to the day of the edit.
+13. As long as a change belongs to that release, it goes under that heading. Add new bullets and edit the old ones as you go, and don't start a new entry for each tweak. Change the date to the day of the edit.
 14. The entry says what's different from the last full release. If a tweak only fixes something the test release broke, leave it out, since nobody on a full release ever had that bug.
 15. Another test build needs a new tag, so add a number to the end and change the header to match: `rc1.1.0-2`, then `rc1.1.0-3`.
 16. When it's ready, change `rc` to `v`, drop the extra number, and set the date to release day. Don't add a second entry. So this:
