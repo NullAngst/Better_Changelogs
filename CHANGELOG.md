@@ -2,6 +2,14 @@
 
 Format: [Better Changelogs](https://github.com/NullAngst/Better_Changelogs)
 
+## 2026.12.27 - Rules for test releases
+
+* Added rules for test releases like `rc1.1.0`. One entry covers the whole test period, and it becomes the full release at the end.
+* Added how to publish a test release on GitHub.
+* Changed the assistant instructions so they ask about test releases too. If you already pasted them somewhere, copy them again.
+
+Why: The old rules had no place for a release that is still being tweaked, and a new entry for every tweak would bury the real changes.
+
 ## 2026.12.22 - README and maintenance guides, templates folder
 
 * Added a guide and rules for writing a `maintenance.md`, with an example.
