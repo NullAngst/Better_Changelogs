@@ -28,7 +28,7 @@ The README is for someone who has never seen your project. They want to know if 
 
 ```markdown
 # nightcopy
-
+(What it does and why you'd like/want to use it in at most a paragraph)
 Copies a folder to a second drive every night, for anyone who wants a backup without running a backup server.
 
 ## What you need
