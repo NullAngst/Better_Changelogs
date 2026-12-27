@@ -114,7 +114,7 @@ Why: It works well enough for other people to use.
 Here is how to read that:
 
 * `2027.11.05` has no version and nothing above it does either, so it's in the repo but not in a release yet.
-* `2027.08.01` had no build of its own. It shipped in `v1.1.0`, the next version above it.
+* `2027.08.01` had no build of its own. It shipped in `v1.1.0`, the next full release above it.
 
 ### Rules
 
@@ -135,34 +135,41 @@ Here is how to read that:
 #### Versions
 
 9. Not every update is a release. Only add a version when you're putting out a build or a tagged release.
-10. An update without a version ships in the next version above it. If there's no version above it, it isn't released yet.
-11. If you release without any new changes, add the version to the newest entry and leave its date alone.
+10. A full release includes every entry below it, down to the previous full release. That covers updates without a version and test releases. If there's no full release above an entry, it isn't released yet.
+11. If you release without any new changes and the newest entry has no version, add the version to that entry and leave its date alone.
 
 #### Test releases
 
-12. A test release uses `rc` in place of `v`, so the test release for `v1.1.0` is `rc1.1.0`. Nothing in it counts as released until it becomes `v1.1.0`.
-13. As long as a change belongs to that release, add it as a bullet under that heading. Every change goes in, including a fix for something the test release itself broke. Don't start a new entry for each tweak.
-14. If you add a bullet after the test release went out, end it with the date, so testers can see what's new. The date in the header stays the same while you're testing:
+12. A test release uses `rc` in place of `v`, so the test release for `v1.1.0` is `rc1.1.0`.
+13. As long as a change belongs to that test release, add it as a bullet under that heading. Every change goes in, including a fix for something the test release itself broke. Don't start a new entry for each tweak.
+14. If you add a bullet after the test release went out, end it with the date, so testers can see what's new. The date in the heading stays the same.
+15. When it's ready, add a new entry on top for the full release, with the release date. Only list what isn't already in an entry below it. If nothing changed since the test release, write `* No changes since rc1.1.0.`
+16. Never turn the test release's heading into the full release. It stays as a record of what was tested and when.
+17. If you put out another test build under a new tag, like `rc1.1.0-2`, it gets a new entry on top too, with only what's new in it.
+18. If you give up on a test release, leave its entry where it is. If you take any of its changes back out, say so in the next entry.
 
-    ```markdown
-    ## 2027.09.20 - rc1.1.0 - UX overhaul, security patches
+Here's a test release that became a full release:
 
-    * Fixed the blank settings page.
-    * Fixed the blank menu option.
-    * Fixed the wrong artwork showing up. - 2027.09.24
+```markdown
+## 2027.10.02 - v1.1.0 - UX overhaul, security patches
 
-    Why: Half the settings could not be reached.
-    ```
+* Fixed the missing font.
+* Fixed the missing buttons.
 
-15. The version stays the same as long as the tag does. If you put out another test build under a new tag, like `rc1.1.0-2`, change the header to match.
-16. When it's ready, change `rc` to `v`, drop any extra number, and set the date in the header to release day. Leave the bullets and their dates alone. Don't add a second entry. The header above becomes:
+Why: These were the last problems found in testing.
 
-    ```markdown
-    ## 2027.10.01 - v1.1.0 - UX overhaul, security patches
-    ```
+## 2027.09.20 - rc1.1.0 - UX overhaul, security patches
 
-17. Work that isn't part of the test release gets its own entry above it, without a version.
-18. If you give up on a test release but keep its changes, take the version off the header. The changes ship in the next version above it.
+* Fixed the blank settings page.
+* Fixed the blank menu option.
+* Fixed the wrong artwork showing up. - 2027.09.24
+
+Why: Half the settings could not be reached.
+
+## 2027.06.01 - v1.0.0 - First release
+```
+
+Everything above `v1.0.0` is in `v1.1.0`. That's all five fixes, and none of them had to be written twice.
 
 #### Changes
 
@@ -197,7 +204,7 @@ Here is how to read that:
 1. Set the tag to the version: `v1.1.0`
 2. Set the title to the header without the date: `v1.1.0 - UX overhaul, security patches`
 3. Paste in everything under that header as the notes.
-4. If there are entries without a version below it, paste those in too, headers included. Stop at the previous version, since everything from there down has already shipped.
+4. Paste in every entry below it too, headers included, down to the previous full release. Stop there, since everything from that point down has already shipped.
 
 For `v1.1.0` in the layout above, the notes are:
 
@@ -220,7 +227,7 @@ For a test release like `rc1.1.0`, do the same thing with these differences:
 
 1. Mark it as a pre-release, so GitHub doesn't show it as the latest version.
 2. If you replace the files with a newer build, paste the updated entry into the notes too. The dates on the bullets show testers what's new.
-3. When it's ready, publish `v1.1.0` as a new release with its own tag. Don't rename a test release, since its tag and files belong to the test build.
+3. When it's ready, publish `v1.1.0` as a new release with its own tag, and leave the test release as it is.
 
 ## maintenance.md
 
@@ -297,11 +304,12 @@ rules for all three here: https://github.com/NullAngst/Better_Changelogs
 Every update you make goes in CHANGELOG.md. Before you write anything there, ask
 me if this update is a full release, a test release, or not a build.
 
-* Full release: give the entry the next version number, following the numbering
-  already used in the file. If that version has a test release entry, turn that
-  entry into the full release. Don't add a second one.
-* Test release: same as above, with rc in place of v. If that version already
-  has a test release entry, add to it. Don't start a new one.
+* Full release: add a new entry on top with the next version number, following
+  the numbering already used in the file. Only list what isn't already in an
+  entry below it. Never turn a test release's heading into the full release.
+  The full release after rc1.1.0 is v1.1.0.
+* Test release: same as above, with rc in place of v. If I'm still on the same
+  test release, add bullets to its entry instead of starting a new one.
 * Not a build: add an entry without a version. If there's an open test release,
   ask me if this update is part of it. If it is, add to that entry instead.
 
