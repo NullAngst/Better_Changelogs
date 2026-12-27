@@ -2,12 +2,13 @@
 
 Format: [Better Changelogs](https://github.com/NullAngst/Better_Changelogs)
 
-## 2026.12.27 - Rules for test releases
+## 2026.12.27 - Rules for test releases, links to releases
 
 * Added rules for test releases like `rc1.1.0`. The full release gets its own entry on top, and includes everything below it down to the previous full release.
 * Added dates on bullets that go in after a test release is out, so testers can see what's new.
 * Added how to publish a test release on GitHub.
-* Changed the assistant instructions so they ask about test releases too. If you already pasted them somewhere, copy them again.
+* Added an optional link from a release's header to its page on GitHub.
+* Changed the assistant instructions so they ask about test releases and keep the release links up to date. If you already pasted them somewhere, copy them again.
 
 Why: The old rules had no place for a release that is still being tweaked, and a new entry for every tweak would bury the real changes.
 

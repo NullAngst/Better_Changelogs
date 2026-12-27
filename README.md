@@ -126,8 +126,8 @@ Here is how to read that:
 
 #### Header
 
-4. A release is `## date - version - description`. An update that isn't a release is `## date - description`.
-5. The parts are split by a hyphen with a space on each side. Don't use that inside the description, since three parts is how you know there's a version.
+4. A release is `## date - version - description`. An update that isn't a release is `## date - description`. A release can also end with a link to its page on GitHub, covered under Links.
+5. The parts are split by a hyphen with a space on each side. Don't use that inside the description, since it would look like another part.
 6. The date is `YYYY.MM.DD`, the day the update went into the repo.
 7. The version matches the git tag exactly. If the tag is `v1.1.0`, write `v1.1.0`. Use whichever numbering scheme you like.
 8. The description is a few plain words. Separate topics with commas.
@@ -187,7 +187,7 @@ Everything above `v1.0.0` is in `v1.1.0`. That's all five fixes, and none of the
 #### Old entries
 
 25. Fix mistakes in old entries, but never delete an entry.
-26. If you pull a release, keep its entry. Add `[PULLED]` to the end of the header and a `PULLED:` bullet at the top of the list:
+26. If you pull a release, keep its entry. Add `[PULLED]` after the description and a `PULLED:` bullet at the top of the list:
 
     ```markdown
     ## 2027.10.01 - v1.1.0 - UX overhaul, security patches [PULLED]
@@ -198,11 +198,18 @@ Everything above `v1.0.0` is in `v1.1.0`. That's all five fixes, and none of the
 #### Links
 
 27. Write links as full URLs inside the entry. Relative links and link lists at the bottom of the file break when you paste an entry somewhere else.
+28. If a release is on GitHub, you can end its header with a link to it. This is optional, and it works for test releases too. If the release gets deleted from GitHub, remove the link and keep the entry:
+
+    ```markdown
+    ## 2027.10.02 - v1.1.0 - UX overhaul, security patches - Release [here](https://github.com/USER/PROJECT/releases/tag/v1.1.0)
+    ```
+
+    Put in your own `USER` and `PROJECT`. The last part of the address is the tag, so it has to match the version in the header.
 
 ### GitHub releases
 
 1. Set the tag to the version: `v1.1.0`
-2. Set the title to the header without the date: `v1.1.0 - UX overhaul, security patches`
+2. Set the title to the header without the date or the link: `v1.1.0 - UX overhaul, security patches`
 3. Paste in everything under that header as the notes.
 4. Paste in every entry below it too, headers included, down to the previous full release. Stop there, since everything from that point down has already shipped.
 
@@ -315,6 +322,10 @@ me if this update is a full release, a test release, or not a build.
 
 Log every change to a test release as a bullet under its heading. End bullets
 added after it went out with the date, like this: "* Fixed the menu. - 2027.09.24"
+
+If the project is on GitHub, end the heading of every full and test release with
+a link to it: " - Release [here](https://github.com/USER/PROJECT/releases/tag/TAG)"
+If a release was deleted from GitHub, remove its link and keep the entry.
 
 If it isn't clear what the next number is, ask me.
 Never guess, and never add a version I haven't confirmed.
