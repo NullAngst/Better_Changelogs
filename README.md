@@ -140,12 +140,12 @@ Here is how to read that:
 
 #### Test releases
 
-12. A test release uses `rc` in place of `v`, so the test release for `v1.1.0` is `rc1.1.0`.
+12. A test release adds `-rc` and a number to the end of the version, so the first test release for `v1.1.0` is `v1.1.0-rc1`. With the version first, tools can tell that `v1.1.0` is newer.
 13. As long as a change belongs to that test release, add it as a bullet under that heading. Every change goes in, including a fix for something the test release itself broke. Don't start a new entry for each tweak.
 14. If you add a bullet after the test release went out, end it with the date, so testers can see what's new. The date in the heading stays the same.
-15. When it's ready, add a new entry on top for the full release, with the release date. Only list what isn't already in an entry below it. If nothing changed since the test release, write `* No changes since rc1.1.0.`
+15. When it's ready, add a new entry on top for the full release, with the release date. Only list what isn't already in an entry below it. If nothing changed since the test release, write `* No changes since v1.1.0-rc1.`
 16. Never turn the test release's heading into the full release. It stays as a record of what was tested and when.
-17. If you put out another test build under a new tag, like `rc1.1.0-2`, it gets a new entry on top too, with only what's new in it.
+17. If you put out another test build under a new tag, like `v1.1.0-rc2`, it gets a new entry on top too, with only what's new in it.
 18. If you give up on a test release, leave its entry where it is. If you take any of its changes back out, say so in the next entry.
 
 Here's a test release that became a full release:
@@ -158,7 +158,7 @@ Here's a test release that became a full release:
 
 Why: These were the last problems found in testing.
 
-## 2027.09.20 - rc1.1.0 - UX overhaul, security patches
+## 2027.09.20 - v1.1.0-rc1 - UX overhaul, security patches
 
 * Fixed the blank settings page.
 * Fixed the blank menu option.
@@ -230,7 +230,7 @@ Why: The old settings window hid half the options, and the login bug could not w
 Why: Startup took ten seconds with a lot of plugins.
 ```
 
-For a test release like `rc1.1.0`, do the same thing with these differences:
+For a test release like `v1.1.0-rc1`, do the same thing with these differences:
 
 1. Mark it as a pre-release, so GitHub doesn't show it as the latest version.
 2. If you replace the files with a newer build, paste the updated entry into the notes too. The dates on the bullets show testers what's new.
@@ -314,9 +314,11 @@ me if this update is a full release, a test release, or not a build.
 * Full release: add a new entry on top with the next version number, following
   the numbering already used in the file. Only list what isn't already in an
   entry below it. Never turn a test release's heading into the full release.
-  The full release after rc1.1.0 is v1.1.0.
-* Test release: same as above, with rc in place of v. If I'm still on the same
-  test release, add bullets to its entry instead of starting a new one.
+  The full release after v1.1.0-rc1 is v1.1.0.
+* Test release: same as above, with -rc and a number at the end, like
+  v1.1.0-rc1. The next test build of the same version is v1.1.0-rc2. If I'm
+  still on the same test release, add bullets to its entry instead of starting
+  a new one.
 * Not a build: add an entry without a version. If there's an open test release,
   ask me if this update is part of it. If it is, add to that entry instead.
 
